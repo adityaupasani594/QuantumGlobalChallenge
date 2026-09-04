@@ -1,0 +1,19 @@
+{
+  "5fold_cv_mean_auprc": {
+    "No Augmentation": 0.8508847504605471,
+    "SMOTE": 0.8440932649972664,
+    "ADASYN": 0.8475377492509886,
+    "Classical GAN": 0.8441328398355946,
+    "Q-Aug": 0.8563940338373737
+  },
+  "qaug_vs_smote_wilcoxon": {
+    "statistic": 15.0,
+    "p_value": 0.03125,
+    "is_significant_005": true
+  },
+  "qaug_vs_smote_paired_ttest": {
+    "statistic": 4.650200022595162,
+    "p_value": 0.004830005441060626,
+    "is_significant_005": true
+  }
+}

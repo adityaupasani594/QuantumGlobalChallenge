@@ -1,0 +1,48 @@
+{
+  "status": "FAIL",
+  "evaluation_dataset": "data/prepared/fraud_fidelity_holdout.csv",
+  "holdout_samples": 99,
+  "generated_eval_samples": 500,
+  "evaluation_seed": 142,
+  "selected_features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3"
+  ],
+  "holdout_metrics": {
+    "mean_ks_statistic": 0.12412121333181858,
+    "n_passed_ks_005": 6,
+    "prop_passed_ks_005": 0.75,
+    "mmd_rbf": 0.18110939860343933,
+    "mean_corr_diff": 0.08797554997025314,
+    "max_corr_diff": 0.270646291026888,
+    "mean_std_ratio": 1.074683427810669,
+    "std_ratio_min": 0.7163408994674683,
+    "std_ratio_max": 1.2034286260604858
+  },
+  "training_side_comparison": {
+    "train_mean_ks": 0.08048473671078682,
+    "holdout_mean_ks": 0.12412121333181858,
+    "train_n_passed_ks": 5,
+    "holdout_n_passed_ks": 6,
+    "train_mmd": 0.15895289182662964,
+    "holdout_mmd": 0.18110939860343933,
+    "train_mean_corr_diff": 0.05147880286987434,
+    "holdout_mean_corr_diff": 0.08797554997025314,
+    "train_max_corr_diff": 0.176543933825262,
+    "holdout_max_corr_diff": 0.270646291026888
+  },
+  "criteria_checks": {
+    "mean_ks_lte_0_15": true,
+    "at_least_4_ks_passes": true,
+    "std_ratios_bounded_0_75_to_1_25": false,
+    "mean_corr_diff_lte_0_10": true,
+    "mmd_lte_0_30": true
+  },
+  "recommendation": "The generator did not meet all holdout criteria. Requires targeted investigation."
+}

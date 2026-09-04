@@ -1,0 +1,23 @@
+{
+  "random_state": 42,
+  "n_qubits": 8,
+  "n_layers": 2,
+  "latent_dim": 8,
+  "output_dim": 8,
+  "selected_features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3"
+  ],
+  "output_range": [
+    0.0,
+    1.0
+  ],
+  "preview_samples": 500,
+  "note": "Generator output is an 8-dimensional normalized feature representation. Stage 3 handles synthesis/reassembly before full 30-feature classifier experiments."
+}

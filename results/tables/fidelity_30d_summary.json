@@ -1,0 +1,58 @@
+{
+  "evaluation_dataset": "data/prepared/fraud_fidelity_holdout.csv",
+  "n_holdout_samples": 99,
+  "n_features": 30,
+  "methods": {
+    "qaug": {
+      "method": "Q-Aug (Proposed)",
+      "mean_ks_statistic": 0.16010639730639734,
+      "max_ks_statistic": 0.32587878787878793,
+      "n_passed_ks_005": 14,
+      "prop_passed_ks_005": 0.4666666666666667,
+      "mean_wasserstein_distance": 0.0225294704645149,
+      "max_wasserstein_distance": 0.12247775647418208,
+      "mean_abs_mean_diff": 0.00813705904270319,
+      "mean_std_ratio": 0.733463147004797,
+      "mean_correlation_diff": 0.15472506673762138,
+      "max_correlation_diff": 1.0965484883160301,
+      "multivariate_30d_mmd": 0.3862905616542428,
+      "sample_diversity_gen": 0.6821562388078845,
+      "sample_diversity_real": 0.8064386639901706,
+      "diversity_ratio": 0.8458873077510652
+    },
+    "classical_gan": {
+      "method": "Classical GAN",
+      "mean_ks_statistic": 0.515773063973064,
+      "max_ks_statistic": 0.8816565656565658,
+      "n_passed_ks_005": 0,
+      "prop_passed_ks_005": 0.0,
+      "mean_wasserstein_distance": 0.06207238352714042,
+      "max_wasserstein_distance": 0.23541346134243962,
+      "mean_abs_mean_diff": 0.03211432754967864,
+      "mean_std_ratio": 0.2261304567864332,
+      "mean_correlation_diff": 0.42244539184695484,
+      "max_correlation_diff": 1.6039744562009894,
+      "multivariate_30d_mmd": 1.3892799033492713,
+      "sample_diversity_gen": 0.14339006564856588,
+      "sample_diversity_real": 0.8064386639901706,
+      "diversity_ratio": 0.17780653417709677
+    },
+    "smote": {
+      "method": "SMOTE",
+      "mean_ks_statistic": 0.09256498316498316,
+      "max_ks_statistic": 0.1637777777777777,
+      "n_passed_ks_005": 28,
+      "prop_passed_ks_005": 0.9333333333333333,
+      "mean_wasserstein_distance": 0.012168149064362551,
+      "max_wasserstein_distance": 0.03575114093340667,
+      "mean_abs_mean_diff": 0.00732105703958911,
+      "mean_std_ratio": 0.9138946269253201,
+      "mean_correlation_diff": 0.06887843170687907,
+      "max_correlation_diff": 0.382867515032908,
+      "multivariate_30d_mmd": 0.08143903474646405,
+      "sample_diversity_gen": 0.7565078301642716,
+      "sample_diversity_real": 0.8064386639901706,
+      "diversity_ratio": 0.9380847602721647
+    }
+  }
+}

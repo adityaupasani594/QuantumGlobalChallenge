@@ -1,0 +1,7 @@
+noise_prob,gate_error_percent,mean_ks_statistic,mmd_rbf,mean_corr_diff,mean_std_ratio,simulated_device
+0.0,0.0,0.1202,0.1622,0.1008,1.0684,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)
+0.005,0.5,0.1288,0.1697,0.0663,1.0496,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)
+0.01,1.0,0.1318,0.1711,0.0841,1.0381,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)
+0.02,2.0,0.1308,0.1716,0.0847,1.0641,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)
+0.03,3.0,0.1247,0.1607,0.0913,1.0777,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)
+0.05,5.0,0.1272,0.1753,0.0831,1.0711,PennyLane Stochastic Depolarizing Channel (IonQ / Braket Model)

@@ -1,0 +1,27 @@
+{
+  "best_run_id": "run_002",
+  "n_layers": 2,
+  "lr_g": 0.001,
+  "lr_d": 0.002,
+  "epochs": 300,
+  "batch_size": 32,
+  "decoder_hidden_dim": 8,
+  "selected_features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3"
+  ],
+  "n_qubits": 8,
+  "mean_ks_stat": 0.08048473671078682,
+  "n_passed_ks_005": 5,
+  "mmd_rbf": 0.15895289182662964,
+  "mean_corr_diff": 0.05147880286987434,
+  "max_corr_diff": 0.176543933825262,
+  "composite_score": 0.13307191193608348,
+  "runtime_s": 38.46
+}

@@ -1,0 +1,68 @@
+{
+  "BEST_QAUG_ALONE": {
+    "qubits": 8,
+    "circuit_layers": 2,
+    "ansatz": "Hardware-Efficient (RY + RZ + Ring CNOTs)",
+    "selected_features": [
+      "V17",
+      "V14",
+      "V12",
+      "V10",
+      "V11",
+      "V16",
+      "V4",
+      "V3"
+    ],
+    "augmentation_ratio": "100% (+394 to +1200 synthetic frauds)",
+    "reconstruction": "Local Manifold k-NN Covariance Conditioning (k=5, sigma=0.02)",
+    "classifier": "Reference XGBoost (n_est=150, max_depth=5, lr=0.08)",
+    "mean_auprc": 0.8585285445583878,
+    "mean_auc_roc": 0.9821690923133461,
+    "mean_f1": 0.8631350001558424
+  },
+  "BEST_QAUG_PLUS_CLASSIFIER": {
+    "qubits": 8,
+    "circuit_layers": 2,
+    "classifier": "Tuned Regularized XGBoost (n_est=220, max_depth=4, lr=0.05, colsample=0.75, alpha=0.1, lambda=1.5)",
+    "threshold_selection": "5-Fold OOF Validated F1 Maximization",
+    "mean_auprc": 0.8311870798344835,
+    "mean_auc_roc": 0.9847345266771643,
+    "mean_f1": 0.849593071977335
+  },
+  "BEST_QAUG_ENSEMBLE": {
+    "qubits": 8,
+    "circuit_layers": 2,
+    "architecture": "OOF-Weighted Probability Blending Ensemble",
+    "components": [
+      "Tuned XGBoost (0.45)",
+      "Tuned LightGBM (0.35)",
+      "Tuned ExtraTrees (0.20)"
+    ],
+    "mean_auprc": 0.8657779456276644,
+    "mean_auc_roc": 0.978180843947033,
+    "mean_f1": 0.8747340888778077
+  },
+  "statistical_significance": {
+    "ensemble_vs_smote": {
+      "mean_delta_auprc": -0.0017665313064654563,
+      "delta_ci_low": -0.01708770719866348,
+      "delta_ci_high": 0.014721421596932774,
+      "p_value": 0.593,
+      "is_significant_005": false
+    },
+    "ensemble_vs_noaug": {
+      "mean_delta_auprc": -0.008610058797592284,
+      "delta_ci_low": -0.018852098442390115,
+      "delta_ci_high": -9.075934652438497e-05,
+      "p_value": 0.975,
+      "is_significant_005": false
+    },
+    "qaug_opt_vs_smote": {
+      "mean_delta_auprc": -0.007082536696116755,
+      "delta_ci_low": -0.02488088712614591,
+      "delta_ci_high": 0.010020072545036833,
+      "p_value": 0.797,
+      "is_significant_005": false
+    }
+  }
+}

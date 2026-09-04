@@ -1,0 +1,29 @@
+{
+  "search_id": "opt_run_06",
+  "feature_subset": "et_8",
+  "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V18"
+  ],
+  "n_qubits": 8,
+  "n_layers": 2,
+  "decoder_hidden_dim": 16,
+  "epochs": 300,
+  "batch_size": 32,
+  "lr_g": 0.001,
+  "lr_d": 0.002,
+  "metrics": {
+    "mean_ks": 0.06402035057544708,
+    "mean_wasserstein": 0.014929510921799713,
+    "mmd_rbf": 0.06813710927963257,
+    "mean_corr_diff": 0.05744119531957202,
+    "mean_std_ratio_err": 0.055097952485084534,
+    "composite_score": 0.1423079466486062
+  }
+}

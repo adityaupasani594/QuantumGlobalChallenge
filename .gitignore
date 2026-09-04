@@ -1,0 +1,90 @@
+# ==========================================
+# Byte-compiled / optimized / DLL files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# Machine Learning Training Logs & Caches
+# ==========================================
+catboost_info/
+wandb/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ==========================================
+# Large Datasets & Generated Splits (>100MB)
+# (GitHub rejects files larger than 100MB)
+# ==========================================
+creditcard.csv
+data/creditcard.csv
+
+# Ignore large full-split CSVs
+data/prepared/*split_train.csv
+data/prepared/*split_test.csv
+
+# Ignore large augmented training datasets
+data/augmented/train_*.csv
+data/augmented/chrono_train_*.csv
+
+# Ensure lightweight core artifacts and summaries are tracked
+!data/prepared/fraud_train.csv
+!data/prepared/fraud_fidelity_holdout.csv
+!data/prepared/selected_qubit_features.json
+!data/prepared/minmax_scaler.joblib
+!data/augmented/augmentation_summary.json
+!data/augmented/qaug_synthetic_fraud_30d.csv
+!data/augmented/cgan_synthetic_fraud_30d.csv
+
+# ==========================================
+# Operating System & IDE Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

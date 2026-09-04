@@ -1,0 +1,25 @@
+{
+  "status": "SUCCESS",
+  "n_synthetic_frauds": 1500,
+  "core_features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3"
+  ],
+  "n_features_total": 30,
+  "random_state": 42,
+  "datasets_generated": [
+    "train_no_aug.csv",
+    "train_smote.csv",
+    "train_adasyn.csv",
+    "train_classical_gan.csv",
+    "train_qaug.csv",
+    "chrono_train_qaug.csv",
+    "chrono_train_smote.csv"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "components": [
+    "XGBoost_Tuned",
+    "LightGBM_Tuned",
+    "ExtraTrees_Tuned"
+  ],
+  "weights": {
+    "XGBoost_Tuned": 0.47183345738292043,
+    "LightGBM_Tuned": 0.38569284932397285,
+    "ExtraTrees_Tuned": 0.14247369329310675
+  },
+  "oof_auprc": 0.8608465639276832,
+  "oof_optimal_threshold": 0.4035688651365418,
+  "test_auprc": 0.8634100110785112,
+  "test_auc_roc": 0.9782583651074386,
+  "test_f1_at_oof_tau": 0.8663101604278075
+}

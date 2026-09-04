@@ -1,0 +1,4 @@
+condition,classifier,test_split,test_frauds,train_samples,train_frauds,auprc,auprc_95_ci,auc_roc,auc_roc_95_ci,best_f1
+No Augmentation,XGBoost,Chronological (Future 20%),75,227845,417,0.795356936200066,"[0.7086, 0.8755]",0.9865290839734913,"[0.9749, 0.9965]",0.8296296295802469
+SMOTE,XGBoost,Chronological (Future 20%),75,229345,1917,0.7823635173161061,"[0.6948, 0.8674]",0.9845749175265585,"[0.9713, 0.9954]",0.814814814765432
+Q-Aug (Proposed),XGBoost,Chronological (Future 20%),75,229345,1917,0.8169027193652908,"[0.7321, 0.8942]",0.9888007218989693,"[0.9788, 0.9966]",0.8260869564721172
