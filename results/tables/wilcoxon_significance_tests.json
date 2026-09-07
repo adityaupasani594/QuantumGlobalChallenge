@@ -1,10 +1,10 @@
 {
   "5fold_cv_mean_auprc": {
-    "No Augmentation": 0.8508847504605471,
-    "SMOTE": 0.8440932649972664,
-    "ADASYN": 0.8475377492509886,
-    "Classical GAN": 0.8441328398355946,
-    "Q-Aug": 0.8563940338373737
+    "No Augmentation": 0.8492048023406982,
+    "SMOTE": 0.8443740521993981,
+    "ADASYN": 0.8450725309122399,
+    "Classical GAN": 0.8417233069869099,
+    "Q-Aug": 0.8553403680745074
   },
   "qaug_vs_smote_wilcoxon": {
     "statistic": 15.0,
@@ -12,8 +12,8 @@
     "is_significant_005": true
   },
   "qaug_vs_smote_paired_ttest": {
-    "statistic": 4.650200022595162,
-    "p_value": 0.004830005441060626,
+    "statistic": 3.2476141847870497,
+    "p_value": 0.01572329183634606,
     "is_significant_005": true
   }
 }

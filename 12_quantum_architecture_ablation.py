@@ -306,19 +306,23 @@ def train_ablation_model(
     std_ratios = gen_eval.std(axis=0) / (X_holdout.std(axis=0) + 1e-8)
     std_err_all = float(np.mean(np.abs(std_ratios - 1.0)))
 
-    # 2. Canonical Core-8 metrics (direct apples-to-apples comparison on top-8 features)
-    core_holdout = X_holdout[:, :8]
-    core_gen = gen_eval[:, :8]
+    # 2. Canonical Core metrics (direct apples-to-apples comparison on top min(n_qubits, 8) features)
+    n_eval = min(n_qubits, 8)
+    core_holdout = X_holdout[:, :n_eval]
+    core_gen = gen_eval[:, :n_eval]
 
-    ks_core = [float(stats.ks_2samp(core_holdout[:, i], core_gen[:, i]).statistic) for i in range(8)]
-    w_core = [float(stats.wasserstein_distance(core_holdout[:, i], core_gen[:, i])) for i in range(8)]
+    ks_core = [float(stats.ks_2samp(core_holdout[:, i], core_gen[:, i]).statistic) for i in range(n_eval)]
+    w_core = [float(stats.wasserstein_distance(core_holdout[:, i], core_gen[:, i])) for i in range(n_eval)]
     mean_ks_core = float(np.mean(ks_core))
     mean_w_core = float(np.mean(w_core))
     mmd_core = compute_multiscale_rbf_mmd(core_holdout, core_gen)
 
-    corr_real_core = np.nan_to_num(np.corrcoef(core_holdout, rowvar=False))
-    corr_gen_core = np.nan_to_num(np.corrcoef(core_gen, rowvar=False))
-    mean_corr_diff_core = float(np.mean(np.abs(corr_real_core - corr_gen_core)))
+    if n_eval > 1:
+        corr_real_core = np.nan_to_num(np.corrcoef(core_holdout, rowvar=False))
+        corr_gen_core = np.nan_to_num(np.corrcoef(core_gen, rowvar=False))
+        mean_corr_diff_core = float(np.mean(np.abs(corr_real_core - corr_gen_core)))
+    else:
+        mean_corr_diff_core = 0.0
 
     composite_score = (
         1.0 * mean_ks_core
@@ -357,50 +361,59 @@ def plot_ablation_results(results_df: pd.DataFrame, out_path: Path) -> None:
             colors.append("#2b5c8f")
         elif "zz" in x:
             colors.append("#e67e22")
+        elif "4q" in x or "6q" in x:
+            colors.append("#16a085")
         elif "10q" in x or "12q" in x:
             colors.append("#27ae60")
         else:
             colors.append("#8e44ad")
 
-    baseline_ks = results_df.loc[results_df["exp_id"] == "baseline_ring_8q", "mean_ks_core8"].values[0]
-    baseline_mmd = results_df.loc[results_df["exp_id"] == "baseline_ring_8q", "mmd_rbf_core8"].values[0]
-    baseline_corr = results_df.loc[results_df["exp_id"] == "baseline_ring_8q", "mean_corr_diff_core8"].values[0]
-    baseline_comp = results_df.loc[results_df["exp_id"] == "baseline_ring_8q", "composite_score"].values[0]
+    baseline_rows = results_df.loc[results_df["exp_id"] == "baseline_ring_8q"]
+    has_baseline = not baseline_rows.empty
+    if has_baseline:
+        baseline_ks = baseline_rows["mean_ks_core8"].values[0]
+        baseline_mmd = baseline_rows["mmd_rbf_core8"].values[0]
+        baseline_corr = baseline_rows["mean_corr_diff_core8"].values[0]
+        baseline_comp = baseline_rows["composite_score"].values[0]
 
-    # 1. Mean KS (Core 8)
+    # 1. Mean KS (Core)
     ax = axes[0, 0]
     ax.barh(results_df["name"], results_df["mean_ks_core8"], color=colors, edgecolor="black", alpha=0.85)
-    ax.axvline(baseline_ks, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_ks:.4f})")
-    ax.set_title("Marginal Fidelity: Mean KS Statistic (Core 8) [Lower is Better]")
+    if has_baseline:
+        ax.axvline(baseline_ks, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_ks:.4f})")
+        ax.legend(loc="lower right")
+    ax.set_title("Marginal Fidelity: Mean KS Statistic (Core) [Lower is Better]")
     ax.set_xlabel("Mean KS Statistic")
-    ax.legend(loc="lower right")
     ax.grid(axis="x", linestyle=":", alpha=0.6)
 
-    # 2. MMD (Core 8)
+    # 2. MMD (Core)
     ax = axes[0, 1]
     ax.barh(results_df["name"], results_df["mmd_rbf_core8"], color=colors, edgecolor="black", alpha=0.85)
-    ax.axvline(baseline_mmd, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_mmd:.4f})")
+    if has_baseline:
+        ax.axvline(baseline_mmd, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_mmd:.4f})")
+        ax.legend(loc="lower right")
     ax.set_title("Joint Distribution Fidelity: Multiscale RBF MMD [Lower is Better]")
     ax.set_xlabel("MMD (RBF)")
-    ax.legend(loc="lower right")
     ax.grid(axis="x", linestyle=":", alpha=0.6)
 
     # 3. Correlation Difference
     ax = axes[1, 0]
     ax.barh(results_df["name"], results_df["mean_corr_diff_core8"], color=colors, edgecolor="black", alpha=0.85)
-    ax.axvline(baseline_corr, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_corr:.4f})")
+    if has_baseline:
+        ax.axvline(baseline_corr, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_corr:.4f})")
+        ax.legend(loc="lower right")
     ax.set_title("Covariance Preservation: Mean Correlation Error [Lower is Better]")
     ax.set_xlabel("Mean Absolute Correlation Difference")
-    ax.legend(loc="lower right")
     ax.grid(axis="x", linestyle=":", alpha=0.6)
 
     # 4. Composite Score
     ax = axes[1, 1]
     ax.barh(results_df["name"], results_df["composite_score"], color=colors, edgecolor="black", alpha=0.85)
-    ax.axvline(baseline_comp, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_comp:.4f})")
+    if has_baseline:
+        ax.axvline(baseline_comp, color="red", linestyle="--", linewidth=1.5, label=f"Baseline ({baseline_comp:.4f})")
+        ax.legend(loc="lower right")
     ax.set_title("Overall Composite Objective Score [Lower is Better]")
     ax.set_xlabel("Composite Score")
-    ax.legend(loc="lower right")
     ax.grid(axis="x", linestyle=":", alpha=0.6)
 
     plt.tight_layout()
@@ -410,6 +423,12 @@ def plot_ablation_results(results_df: pd.DataFrame, out_path: Path) -> None:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Quantum Architecture & Feature Scaling Ablation")
+    parser.add_argument("--qubits", type=str, default="all", help="Comma-separated qubit counts to test, e.g. '4,6' or '4,6,8,10,12' or 'all'")
+    parser.add_argument("--epochs", type=int, default=250, help="Training epochs per ablation model (default: 250)")
+    parser.add_argument("--exp", type=str, default=None, help="Filter by experiment ID substring")
+    args = parser.parse_args()
+
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -428,7 +447,22 @@ def main():
     train_scaled = pd.DataFrame(scaler.transform(fraud_train_df[all_features]), columns=all_features)
     holdout_scaled = pd.DataFrame(scaler.transform(fraud_holdout_df[all_features]), columns=all_features)
 
-    experiments = [
+    all_experiments = [
+        # Feature Scaling Ablations (4Q and 6Q)
+        {
+            "exp_id": "ablation_scale_4q",
+            "name": "Scale: 4 Qubits (Angle-Y, Ring CNOT)",
+            "n_qubits": 4,
+            "embedding": "angle_y",
+            "entanglement": "ring",
+        },
+        {
+            "exp_id": "ablation_scale_6q",
+            "name": "Scale: 6 Qubits (Angle-Y, Ring CNOT)",
+            "n_qubits": 6,
+            "embedding": "angle_y",
+            "entanglement": "ring",
+        },
         # Baseline
         {
             "exp_id": "baseline_ring_8q",
@@ -460,7 +494,7 @@ def main():
             "embedding": "zz_map",
             "entanglement": "ring",
         },
-        # Feature Scaling Ablations
+        # Feature Scaling Ablations (10Q and 12Q)
         {
             "exp_id": "ablation_more_10q",
             "name": "Scale: 10 Qubits (Angle-Y, Ring CNOT)",
@@ -492,6 +526,20 @@ def main():
         },
     ]
 
+    # Filter experiments based on CLI args
+    if args.qubits != "all":
+        target_qubits = [int(q.strip()) for q in args.qubits.split(",") if q.strip()]
+        experiments = [e for e in all_experiments if e["n_qubits"] in target_qubits]
+    else:
+        experiments = all_experiments
+
+    if args.exp:
+        experiments = [e for e in experiments if args.exp.lower() in e["exp_id"].lower() or args.exp.lower() in e["name"].lower()]
+
+    if not experiments:
+        print("[ERROR] No experiments matched your filter criteria.")
+        return
+
     all_results = []
 
     for i, exp in enumerate(experiments, start=1):
@@ -508,14 +556,14 @@ def main():
             X_holdout=X_ho,
             feature_names=feats,
             cfg=exp,
-            epochs=250,
+            epochs=args.epochs,
             batch_size=32,
             lr_g=0.001,
             lr_d=0.002,
             seed=RANDOM_STATE,
         )
         all_results.append(res)
-        print(f"  -> Done in {res['runtime_s']}s | Core-8 Mean KS: {res['mean_ks_core8']} | MMD: {res['mmd_rbf_core8']} | CorrDiff: {res['mean_corr_diff_core8']} | Composite: {res['composite_score']}", flush=True)
+        print(f"  -> Done in {res['runtime_s']}s | Core Mean KS: {res['mean_ks_core8']} | MMD: {res['mmd_rbf_core8']} | CorrDiff: {res['mean_corr_diff_core8']} | Composite: {res['composite_score']}", flush=True)
 
     results_df = pd.DataFrame(all_results)
     out_csv = TABLES_DIR / "ablation_architecture_results.csv"

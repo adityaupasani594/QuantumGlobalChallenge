@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
-PYTHON_EXE = PROJECT_DIR / "venv" / "bin" / "python"
+PYTHON_EXE = sys.executable
 RESULTS_DIR = PROJECT_DIR / "results"
 TABLES_DIR = RESULTS_DIR / "tables"
 FIGURES_DIR = RESULTS_DIR / "figures"
@@ -77,12 +77,12 @@ def compile_final_report() -> Path:
     best_cfg_json = PROJECT_DIR / "models" / "qgan" / "experiments" / "best_config.json"
     holdout_summary_json = PROJECT_DIR / "models" / "qgan" / "final_fidelity" / "fidelity_summary.json"
 
-    best_cfg = json.loads(best_cfg_json.read_text()) if best_cfg_json.exists() else {}
-    holdout_summary = json.loads(holdout_summary_json.read_text()) if holdout_summary_json.exists() else {}
-    fidelity_30d_summary = json.loads(fidelity_30d_json.read_text()) if fidelity_30d_json.exists() else {}
-    chrono_sig = json.loads(chrono_sig_json.read_text()) if chrono_sig_json.exists() else {}
-    wilcoxon_data = json.loads(wilcoxon_json.read_text()) if wilcoxon_json.exists() else {}
-    quantum_data = json.loads(quantum_json.read_text()) if quantum_json.exists() else {}
+    best_cfg = json.loads(best_cfg_json.read_text(encoding="utf-8")) if best_cfg_json.exists() else {}
+    holdout_summary = json.loads(holdout_summary_json.read_text(encoding="utf-8")) if holdout_summary_json.exists() else {}
+    fidelity_30d_summary = json.loads(fidelity_30d_json.read_text(encoding="utf-8")) if fidelity_30d_json.exists() else {}
+    chrono_sig = json.loads(chrono_sig_json.read_text(encoding="utf-8")) if chrono_sig_json.exists() else {}
+    wilcoxon_data = json.loads(wilcoxon_json.read_text(encoding="utf-8")) if wilcoxon_json.exists() else {}
+    quantum_data = json.loads(quantum_json.read_text(encoding="utf-8")) if quantum_json.exists() else {}
 
     # 30D summary table
     fidelity_30d_md = ""
@@ -239,7 +239,7 @@ Q-Aug demonstrates that quantum generative models can enhance classical tabular 
 4. **Hardware viable**: Shallow 2-layer circuit remains resilient under NISQ device noise.
 """
 
-    report_path.write_text(report_content)
+    report_path.write_text(report_content, encoding="utf-8")
     print(f"Master Final Report written to: {report_path}")
     return report_path
 

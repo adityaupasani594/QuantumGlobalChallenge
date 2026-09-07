@@ -3,6 +3,6 @@
   "n_layers": 2,
   "expressibility_kl_divergence": 0.026405528563438134,
   "expressibility_js_divergence": 0.0039309438831643,
-  "meyer_wallach_entanglement": 0.6780035793078963,
+  "meyer_wallach_entanglement": 0.6780035793078965,
   "ansatz_type": "Hardware-Efficient (AngleEmbedding + RY/RZ + Ring-CNOT)"
 }

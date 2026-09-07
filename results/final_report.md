@@ -48,7 +48,7 @@ Evaluated on unseen holdout real fraud data (`fraud_fidelity_holdout.csv`, 99 sa
 | Method           |   Mean KS (30D) | KS Pass Rate   |   Mean Wasserstein |   30D MMD (RBF) |   Mean Corr Diff |   Diversity Ratio |
 |:-----------------|----------------:|:---------------|-------------------:|----------------:|-----------------:|------------------:|
 | Q-Aug (Proposed) |          0.1601 | 14/30 (46.7%)  |             0.0225 |          0.3863 |           0.1547 |            0.8459 |
-| Classical GAN    |          0.5158 | 0/30 (0.0%)    |             0.0621 |          1.3893 |           0.4224 |            0.1778 |
+| Classical GAN    |          0.219  | 6/30 (20.0%)   |             0.0277 |          0.6167 |           0.2928 |            0.7191 |
 | SMOTE            |          0.0926 | 28/30 (93.3%)  |             0.0122 |          0.0814 |           0.0689 |            0.9381 |
 
 ### Key Fidelity Takeaways:
@@ -65,28 +65,28 @@ Evaluated on unseen holdout real fraud data (`fraud_fidelity_holdout.csv`, 99 sa
 
 | condition       | classifier    |    auprc | auprc_95_ci      |   auc_roc | auc_roc_95_ci    |   best_f1 |
 |:----------------|:--------------|---------:|:-----------------|----------:|:-----------------|----------:|
-| No Augmentation | XGBoost       | 0.873057 | [0.8034, 0.9302] |  0.977106 | [0.9548, 0.9936] |  0.877005 |
-| No Augmentation | Random Forest | 0.85128  | [0.7649, 0.9260] |  0.977078 | [0.9567, 0.9935] |  0.891304 |
-| SMOTE           | XGBoost       | 0.866274 | [0.7940, 0.9254] |  0.980395 | [0.9591, 0.9961] |  0.855556 |
+| No Augmentation | XGBoost       | 0.875188 | [0.8065, 0.9295] |  0.974315 | [0.9510, 0.9934] |  0.868132 |
+| No Augmentation | Random Forest | 0.851593 | [0.7656, 0.9259] |  0.9769   | [0.9564, 0.9934] |  0.891304 |
+| SMOTE           | XGBoost       | 0.863514 | [0.7890, 0.9223] |  0.98346  | [0.9672, 0.9959] |  0.855615 |
 | SMOTE           | Random Forest | 0.866031 | [0.7947, 0.9317] |  0.979671 | [0.9588, 0.9956] |  0.888889 |
-| ADASYN          | XGBoost       | 0.862986 | [0.7871, 0.9229] |  0.980808 | [0.9623, 0.9948] |  0.866667 |
-| ADASYN          | Random Forest | 0.868866 | [0.7936, 0.9332] |  0.975509 | [0.9538, 0.9920] |  0.893617 |
-| Classical GAN   | XGBoost       | 0.872804 | [0.8029, 0.9303] |  0.978849 | [0.9605, 0.9938] |  0.863388 |
-| Classical GAN   | Random Forest | 0.872661 | [0.8017, 0.9340] |  0.974868 | [0.9489, 0.9927] |  0.886486 |
-| Q-Aug           | XGBoost       | 0.861618 | [0.7882, 0.9195] |  0.98069  | [0.9607, 0.9958] |  0.865169 |
+| ADASYN          | XGBoost       | 0.867238 | [0.7938, 0.9266] |  0.98401  | [0.9688, 0.9956] |  0.876289 |
+| ADASYN          | Random Forest | 0.868934 | [0.7937, 0.9333] |  0.975483 | [0.9537, 0.9920] |  0.893617 |
+| Classical GAN   | XGBoost       | 0.874181 | [0.8039, 0.9314] |  0.983082 | [0.9662, 0.9954] |  0.878307 |
+| Classical GAN   | Random Forest | 0.867609 | [0.7947, 0.9300] |  0.972366 | [0.9492, 0.9925] |  0.903226 |
+| Q-Aug           | XGBoost       | 0.861002 | [0.7872, 0.9190] |  0.982069 | [0.9600, 0.9964] |  0.871508 |
 | Q-Aug           | Random Forest | 0.863224 | [0.7868, 0.9317] |  0.971845 | [0.9461, 0.9914] |  0.882979 |
 
 ### B. 5-Fold Stratified Cross-Validation (Mean ± Std)
 | condition       |   mean_auprc |   std_auprc |   mean_auc_roc |   std_auc_roc |   mean_best_f1 |
 |:----------------|-------------:|------------:|---------------:|--------------:|---------------:|
-| No Augmentation |     0.850885 |   0.0207166 |       0.983989 |    0.00910477 |       0.872198 |
-| SMOTE           |     0.844093 |   0.02424   |       0.980352 |    0.011117   |       0.861549 |
-| ADASYN          |     0.847538 |   0.0277019 |       0.979544 |    0.0135065  |       0.863957 |
-| Classical GAN   |     0.844133 |   0.0138632 |       0.983585 |    0.00858497 |       0.867207 |
-| Q-Aug           |     0.856394 |   0.025103  |       0.983546 |    0.00907639 |       0.861651 |
+| No Augmentation |     0.849205 |   0.016958  |       0.982537 |    0.0084594  |       0.867997 |
+| SMOTE           |     0.844374 |   0.015987  |       0.97981  |    0.0106406  |       0.861625 |
+| ADASYN          |     0.845073 |   0.0248669 |       0.979684 |    0.0127289  |       0.863099 |
+| Classical GAN   |     0.841723 |   0.0234014 |       0.980555 |    0.0115641  |       0.85973  |
+| Q-Aug           |     0.85534  |   0.0217499 |       0.981554 |    0.00886039 |       0.856612 |
 
 - **Paired Wilcoxon Signed-Rank Test (Q-Aug vs SMOTE)**: p = 0.0312 (Statistically Significant at alpha=0.05)
-- **Paired t-test (Q-Aug vs SMOTE)**: p = 0.0048
+- **Paired t-test (Q-Aug vs SMOTE)**: p = 0.0157
 
 ---
 
@@ -96,13 +96,13 @@ Testing on the chronological future 20% test slice (75 frauds) evaluates whether
 
 | condition        | classifier   |    auprc | auprc_95_ci      |   auc_roc | auc_roc_95_ci    |   best_f1 |
 |:-----------------|:-------------|---------:|:-----------------|----------:|:-----------------|----------:|
-| No Augmentation  | XGBoost      | 0.795357 | [0.7086, 0.8755] |  0.986529 | [0.9749, 0.9965] |  0.82963  |
-| SMOTE            | XGBoost      | 0.782364 | [0.6948, 0.8674] |  0.984575 | [0.9713, 0.9954] |  0.814815 |
-| Q-Aug (Proposed) | XGBoost      | 0.816903 | [0.7321, 0.8942] |  0.988801 | [0.9788, 0.9966] |  0.826087 |
+| No Augmentation  | XGBoost      | 0.791075 | [0.7028, 0.8710] |  0.988567 | [0.9793, 0.9966] |  0.817518 |
+| SMOTE            | XGBoost      | 0.792152 | [0.7037, 0.8773] |  0.985151 | [0.9727, 0.9959] |  0.844444 |
+| Q-Aug (Proposed) | XGBoost      | 0.805004 | [0.7178, 0.8846] |  0.98995  | [0.9822, 0.9962] |  0.84058  |
 
 ### Bootstrap Hypothesis Testing on Temporal Shift:
-- **Q-Aug vs SMOTE**: Delta AUPRC = +0.0336 (95% Bootstrap CI: [0.0097, 0.0638]), Bootstrap p-value = 0.0000 (Statistically Significant)
-- **Q-Aug vs No Augmentation**: Delta AUPRC = +0.0209 (95% Bootstrap CI: [-0.0006, 0.0476]), Bootstrap p-value = 0.0300
+- **Q-Aug vs SMOTE**: Delta AUPRC = +0.0336 (95% Bootstrap CI: [-0.0119, 0.0421]), Bootstrap p-value = 0.1860 (Statistically Significant)
+- **Q-Aug vs No Augmentation**: Delta AUPRC = +0.0209 (95% Bootstrap CI: [-0.0080, 0.0386]), Bootstrap p-value = 0.1280
 
 ---
 

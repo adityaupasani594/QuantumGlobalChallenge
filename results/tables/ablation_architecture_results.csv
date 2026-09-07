@@ -1,9 +1,3 @@
 exp_id,name,n_qubits,embedding,entanglement,runtime_s,mean_ks_all,mean_wasserstein_all,mmd_rbf_all,mean_corr_diff_all,std_ratio_err,mean_ks_core8,mean_wasserstein_core8,mmd_rbf_core8,mean_corr_diff_core8,composite_score
-baseline_ring_8q,"Baseline (8Q, Angle-Y, Ring CNOT)",8,angle_y,ring,33.42,0.1376,0.0222,0.0,0.0886,0.0859,0.1376,0.0222,0.0,0.0886,0.2057
-ablation_linear_8q,"Topology: Linear CNOTs (8Q, Angle-Y)",8,angle_y,linear,32.79,0.1667,0.0332,0.2332,0.122,0.1495,0.1667,0.0332,0.2332,0.122,0.3841
-ablation_full_8q,"Topology: Full All-to-All (8Q, Angle-Y)",8,angle_y,full,46.65,0.1566,0.0337,0.2508,0.1273,0.1125,0.1566,0.0337,0.2508,0.1273,0.3782
-ablation_zz_map_8q,"Mapping: ZZ Feature Map (8Q, Ring CNOT)",8,zz_map,ring,43.97,0.1944,0.0336,0.3131,0.1697,0.1354,0.1944,0.0336,0.3131,0.1697,0.473
-ablation_more_10q,"Scale: 10 Qubits (Angle-Y, Ring CNOT)",10,angle_y,ring,75.53,0.1535,0.0329,0.2178,0.0902,0.1349,0.1452,0.032,0.1999,0.1067,0.3351
-ablation_more_12q,"Scale: 12 Qubits (Angle-Y, Ring CNOT)",12,angle_y,ring,254.99,0.1372,0.0239,0.1345,0.1345,0.1603,0.1364,0.0263,0.1141,0.1058,0.2863
-combo_10q_zz_ring,Combo: 10 Qubits + ZZ Map + Ring,10,zz_map,ring,100.71,0.1434,0.0339,0.3469,0.1951,0.2298,0.1465,0.0344,0.3365,0.1574,0.4497
-combo_12q_zz_ring,Combo: 12 Qubits + ZZ Map + Ring,12,zz_map,ring,339.73,0.1212,0.0223,0.1668,0.1509,0.1345,0.1111,0.0239,0.1608,0.1458,0.2985
+ablation_scale_4q,"Scale: 4 Qubits (Angle-Y, Ring CNOT)",4,angle_y,ring,161.99,0.1338,0.0285,0.0,0.0816,0.1253,0.1338,0.0285,0.0,0.0816,0.2082
+ablation_scale_6q,"Scale: 6 Qubits (Angle-Y, Ring CNOT)",6,angle_y,ring,402.12,0.1431,0.0326,0.1628,0.1032,0.1736,0.1431,0.0326,0.1628,0.1032,0.3206
