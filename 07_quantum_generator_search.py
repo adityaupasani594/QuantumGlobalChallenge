@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 # pyrefly: ignore [missing-import]
 import pennylane as qml
+# pyrefly: ignore [missing-import]
 from scipy import stats
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.feature_selection import mutual_info_classif
@@ -33,6 +34,7 @@ from sklearn.feature_selection import mutual_info_classif
 import torch
 # pyrefly: ignore [missing-import]
 import torch.nn as nn
+# pyrefly: ignore [missing-import]
 from torch.utils.data import DataLoader, TensorDataset
 
 PROJECT_DIR = Path(__file__).resolve().parent

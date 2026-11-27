@@ -26,7 +26,9 @@ import joblib
 import numpy as np
 # pyrefly: ignore [missing-import]
 import pandas as pd
+# pyrefly: ignore [missing-import]
 from scipy import stats
+# pyrefly: ignore [missing-import]
 from scipy.spatial.distance import pdist
 from sklearn.linear_model import Ridge
 from sklearn.metrics import average_precision_score
@@ -206,6 +208,7 @@ def run_reassembly_ablation():
     scaled_holdout = np.clip(scaler.transform(holdout_df[all_features]), 0.0, 1.0)
 
     # Generate 1500 8D samples from quantum generator
+    # pyrefly: ignore [missing-import]
     import pennylane as qml
     dev = qml.device("default.qubit", wires=N_QUBITS)
     @qml.qnode(dev, interface="torch", diff_method="backprop")

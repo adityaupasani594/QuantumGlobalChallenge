@@ -28,10 +28,13 @@ import time
 from pathlib import Path
 from typing import Any
 
+# pyrefly: ignore [missing-import]
 from catboost import CatBoostClassifier
 # pyrefly: ignore [missing-import]
 import joblib
+# pyrefly: ignore [missing-import]
 import lightgbm as lgb
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 # pyrefly: ignore [missing-import]
 import numpy as np
@@ -39,7 +42,9 @@ import numpy as np
 import pandas as pd
 # pyrefly: ignore [missing-import]
 import pennylane as qml
+# pyrefly: ignore [missing-import]
 from scipy import stats
+# pyrefly: ignore [missing-import]
 from scipy.optimize import minimize
 from sklearn.cluster import KMeans
 from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
@@ -59,6 +64,7 @@ from sklearn.neighbors import NearestNeighbors
 import torch
 # pyrefly: ignore [missing-import]
 import torch.nn as nn
+# pyrefly: ignore [missing-import]
 from torch.utils.data import DataLoader, TensorDataset
 # pyrefly: ignore [missing-import]
 from xgboost import XGBClassifier

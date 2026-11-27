@@ -24,6 +24,7 @@ from typing import Any
 
 # pyrefly: ignore [missing-import]
 import joblib
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 # pyrefly: ignore [missing-import]
 import numpy as np
@@ -31,11 +32,13 @@ import numpy as np
 import pandas as pd
 # pyrefly: ignore [missing-import]
 import pennylane as qml
+# pyrefly: ignore [missing-import]
 from scipy import stats
 # pyrefly: ignore [missing-import]
 import torch
 # pyrefly: ignore [missing-import]
 import torch.nn as nn
+# pyrefly: ignore [missing-import]
 from torch.utils.data import DataLoader, TensorDataset
 
 PROJECT_DIR = Path(__file__).resolve().parent

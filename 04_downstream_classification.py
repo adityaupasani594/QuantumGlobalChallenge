@@ -26,11 +26,13 @@ import random
 from pathlib import Path
 from typing import Any
 
+# pyrefly: ignore [missing-import]
 import matplotlib.pyplot as plt
 # pyrefly: ignore [missing-import]
 import numpy as np
 # pyrefly: ignore [missing-import]
 import pandas as pd
+# pyrefly: ignore [missing-import]
 from scipy import stats
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
@@ -396,6 +398,7 @@ def run_5fold_cross_validation(
     conditions = ["No Augmentation", "SMOTE", "ADASYN", "Classical GAN", "Q-Aug"]
     fold_results = {cond: {"auprc": [], "auc_roc": [], "best_f1": []} for cond in conditions}
 
+    # pyrefly: ignore [missing-import]
     from imblearn.over_sampling import ADASYN, SMOTE
 
     for fold, (train_idx, val_idx) in enumerate(skf.split(X_raw, y_raw), 1):

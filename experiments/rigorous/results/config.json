@@ -1,0 +1,62 @@
+{
+  "xgb": {
+    "n_estimators": 150,
+    "max_depth": 5,
+    "learning_rate": 0.08,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "eval_metric": "logloss",
+    "n_jobs": 2
+  },
+  "n_synthetic_frauds": 1500,
+  "augmentation_ratio": "fixed +1500 frauds, matching the existing SMOTE/Q-Aug augmentation pool",
+  "generator_epochs": 250,
+  "generator_batch_size": 32,
+  "generator_lr": 0.001,
+  "discriminator_lr": 0.002,
+  "n_fidelity_samples": 300,
+  "bootstrap_replicates": 10000,
+  "fixed_precision": 0.9,
+  "temporal_initial_fraction": 0.4,
+  "temporal_folds": 5,
+  "iid_splits": 5,
+  "iid_repeats": 5,
+  "pilot": false,
+  "seeds": [
+    42,
+    101,
+    2024,
+    777,
+    999,
+    1234,
+    2025,
+    31415,
+    4242,
+    9001
+  ],
+  "git_hash": "a23a6e360b67abf0a75b5982e67df5c8c64000a0",
+  "data_path": "creditcard.csv",
+  "temporal_note": {
+    "initial_train_rows": 113922,
+    "test_fraud_counts": {
+      "temporal_1": 51,
+      "temporal_2": 50,
+      "temporal_3": 50,
+      "temporal_4": 50,
+      "temporal_5": 50
+    },
+    "resized_or_merged_due_to_lt30_frauds": false,
+    "number_of_temporal_folds": 5,
+    "construction": "initial chronological 40% origin; remaining fraud events partitioned into five chronological test blocks"
+  },
+  "parameter_counts_2layer": {
+    "vqc_generator_parameters": 176,
+    "matched_mlp_hidden": 10,
+    "matched_mlp_generator_parameters": 178
+  },
+  "parameter_counts_4layer": {
+    "vqc_generator_parameters": 208,
+    "matched_mlp_hidden": 12,
+    "matched_mlp_generator_parameters": 212
+  }
+}
